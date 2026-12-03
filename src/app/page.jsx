@@ -9,6 +9,7 @@ import { SpeechCapabilities } from "@/components/landing/SpeechCapabilities";
 import { SignLanguageRecognition } from "@/components/landing/SignLanguageRecognition";
 import { InclusiveClassrooms } from "@/components/landing/InclusiveClassrooms";
 import { AccessibilityFirstDesign } from "@/components/landing/AccessibilityFirstDesign";
+import { CustomerSupport } from "@/components/landing/CustomerSupport";
 import { CallToAction } from "@/components/landing/CallToAction";
 
 export default function LandingPage() {
@@ -95,6 +96,7 @@ export default function LandingPage() {
         <SignLanguageRecognition />
         <InclusiveClassrooms />
         <AccessibilityFirstDesign />
+        <CustomerSupport />
         <CallToAction />
       </main>
 

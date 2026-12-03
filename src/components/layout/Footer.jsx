@@ -3,7 +3,7 @@ import { Heart } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="bg-auralis-bg border-t border-auralis-border text-auralis-text" id="about">
+    <footer className="bg-auralis-bg border-t border-auralis-border text-auralis-text">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
           {/* Brand & Mission Statement (5 Cols) */}
@@ -69,12 +69,22 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* User Access (2 Cols) */}
+          {/* User Access & Support (2 Cols) */}
           <div className="md:col-span-2 space-y-3">
             <h4 className="font-heading font-bold text-xs uppercase tracking-wider text-auralis-text">
-              Get Started
+              Support &amp; Access
             </h4>
             <ul className="space-y-2 text-xs text-auralis-muted">
+              <li>
+                <a href="#support" className="hover:text-auralis-accent transition-colors font-semibold text-auralis-text">
+                  Customer Support
+                </a>
+              </li>
+              <li>
+                <a href="mailto:support@auralis.edu" className="hover:text-auralis-accent transition-colors">
+                  support@auralis.edu
+                </a>
+              </li>
               <li>
                 <Link href="/login" className="hover:text-auralis-accent transition-colors">
                   Account Sign In
