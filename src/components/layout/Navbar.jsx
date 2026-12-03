@@ -79,7 +79,7 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium text-auralis-muted">
+          <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-auralis-muted">
             <a
               href="#how-it-works"
               className="hover:text-auralis-accent transition-colors py-1 focus:outline-none focus-visible:text-auralis-accent"
@@ -103,12 +103,6 @@ export function Navbar() {
               className="hover:text-auralis-accent transition-colors py-1 focus:outline-none focus-visible:text-auralis-accent"
             >
               Accessibility
-            </a>
-            <a
-              href="#support"
-              className="hover:text-auralis-accent transition-colors py-1 focus:outline-none focus-visible:text-auralis-accent"
-            >
-              Support
             </a>
             <a
               href="#about"
@@ -208,13 +202,6 @@ export function Navbar() {
               className="py-1 hover:text-auralis-accent"
             >
               Accessibility
-            </a>
-            <a
-              href="#support"
-              onClick={() => setMobileMenuOpen(false)}
-              className="py-1 hover:text-auralis-accent"
-            >
-              Support
             </a>
             <a
               href="#about"
