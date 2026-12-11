@@ -44,9 +44,9 @@ io.on("connection", (socket) => {
     if (lectureId) {
       socket.join(lectureId);
     }
-    socket.data = { lectureId: mainRoom, classroomId, userId, userName, role };
-
     const roomKey = classroomId ? `class_${classroomId}` : mainRoom;
+    socket.data = { lectureId: mainRoom, classroomId, roomKey, userId, userName, role };
+
     if (!roomParticipants.has(roomKey)) {
       roomParticipants.set(roomKey, new Set());
     }
@@ -95,7 +95,7 @@ io.on("connection", (socket) => {
     if (classroomId) rooms.add(`class_${classroomId}`);
     if (rooms.size === 0) return;
 
-    io.to(Array.from(rooms)).emit("caption-final", transcript);
+    socket.to(Array.from(rooms)).emit("caption-final", transcript);
   });
 
   // Sign Language Gesture detected
@@ -207,41 +207,57 @@ io.on("connection", (socket) => {
 
   // Leave lecture room
   socket.on("leave-lecture", (payload) => {
-    const target = payload?.lectureId || (payload?.classroomId ? `class_${payload.classroomId}` : null) || socket.data?.lectureId;
-    if (target) {
-      handleLeave(socket, target);
+    const roomKey =
+      (payload?.classroomId ? `class_${payload.classroomId}` : null) ||
+      socket.data?.roomKey ||
+      payload?.lectureId ||
+      socket.data?.lectureId;
+
+    if (payload?.lectureId) socket.leave(payload.lectureId);
+    if (payload?.classroomId) {
+      socket.leave(`class_${payload.classroomId}`);
+      socket.leave(payload.classroomId);
+    }
+
+    if (roomKey) {
+      handleLeave(socket, roomKey, payload?.lectureId || socket.data?.lectureId);
     }
   });
 
   // Disconnect
   socket.on("disconnect", () => {
-    if (socket.data && socket.data.classroomId) {
-      handleLeave(socket, `class_${socket.data.classroomId}`);
-    } else if (socket.data && socket.data.lectureId) {
-      handleLeave(socket, socket.data.lectureId);
+    const roomKey =
+      socket.data?.roomKey ||
+      (socket.data?.classroomId ? `class_${socket.data.classroomId}` : null) ||
+      socket.data?.lectureId;
+
+    if (roomKey) {
+      handleLeave(socket, roomKey, socket.data?.lectureId);
     }
     console.log(`[Socket] Client disconnected: ${socket.id}`);
   });
 });
 
-function handleLeave(socket, roomId) {
+function handleLeave(socket, roomId, secondaryRoomId = null) {
   socket.leave(roomId);
+  if (secondaryRoomId && secondaryRoomId !== roomId) {
+    socket.leave(secondaryRoomId);
+  }
+
   if (roomParticipants.has(roomId)) {
     const set = roomParticipants.get(roomId);
+
     set.delete(socket.id);
+
     const count = set.size;
+
     if (count === 0) {
       roomParticipants.delete(roomId);
     } else {
       io.to(roomId).emit("participant-count", { count });
-    }
-  }
-}
-    const count = set.size;
-    if (count === 0) {
-      roomParticipants.delete(lectureId);
-    } else {
-      io.to(lectureId).emit("participant-count", { count });
+      if (secondaryRoomId && secondaryRoomId !== roomId) {
+        io.to(secondaryRoomId).emit("participant-count", { count });
+      }
     }
   }
 }

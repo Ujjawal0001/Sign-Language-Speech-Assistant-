@@ -79,16 +79,22 @@ export function useClassroomSocket({
       const isLocal =
         window.location.hostname === "localhost" ||
         window.location.hostname === "127.0.0.1";
+      const isDev = process.env.NODE_ENV !== "production";
 
       if (!isLocal) {
         // In cloud deployment (Render, Vercel, HTTPS), ALWAYS use the current origin
         socketUrl = window.location.origin;
+      } else if (process.env.NEXT_PUBLIC_SOCKET_URL) {
+        socketUrl = process.env.NEXT_PUBLIC_SOCKET_URL;
+      } else if (isDev) {
+        // In local dev (next dev on :3000 + socket-server.js on :3001), connect to port 3001
+        socketUrl = `${window.location.protocol}//${window.location.hostname}:3001`;
       } else {
-        // In local development, prefer current origin if using unified server (port 3000), or env
-        socketUrl = process.env.NEXT_PUBLIC_SOCKET_URL || window.location.origin;
+        // In local production (node server.js), Next.js and Socket.IO share the same origin
+        socketUrl = window.location.origin;
       }
     } else {
-      socketUrl = process.env.NEXT_PUBLIC_SOCKET_URL || "http://localhost:3000";
+      socketUrl = process.env.NEXT_PUBLIC_SOCKET_URL || "http://localhost:3001";
     }
 
     console.log(`[useClassroomSocket] Connecting to ${socketUrl} for room: ${activeRoomId}`);
